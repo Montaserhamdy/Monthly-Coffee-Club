@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="انضم إلى نادي Kimya Coffee الشهري - صمم تجربتك مع القهوة المختصة. اختر وتيرة التوصيل وكمية القهوة المناسبة لك واستمتع بتجربة فريدة">
+    <title>نادي القهوة الشهري - Kimya Coffee | صمم تجربتك مع القهوة المختصة</title>
+    <style>
+        :root {
+            --espresso: #3E2723;
+            --latte: #D7CCC8;
+            --sage: #8A9A5B;
+            --gold: #C8A97E;
+            --light-bg: #f8f5f2;
+            --success: #27ae60;
+            --premium: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', 'Tahoma', sans-serif;
+            line-height: 1.8;
+            background: var(--light-bg);
+            color: #3E2723;
+        }
+        
+        .club-hero {
+            background: linear-gradient(135deg, var(--espresso) 0%, #5D4037 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .club-hero::before {
+            content: '☕';
+            font-size: 10em;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+        }
+        
+        .club-hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4em;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            padding: 18px 45px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--espresso);
+        }
+        
+        .club-container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+        
+        .club-card {
+            background: white;
+            padding: 60px;
+            margin: 50px 0;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-right: 5px solid var(--sage);
+        }
+        
+        .club-card h2 {
+            color: var(--espresso);
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--sage);
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        /* نظام الاشتراك الجديد */
+        .subscription-steps {
+            background: white;
+            padding: 50px;
+            margin: 50px 0;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+        
+        .step-card {
+            margin-bottom: 40px;
+        }
+        
+        .step-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .step-title {
+            color: var(--espresso);
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .step-subtitle {
+            color: #5a4a42;
+            font-size: 1.2em;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .option-card {
+            background: white;
+            border: 2px solid var(--latte);
+            border-radius: 15px;
+            padding: 35px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .option-card.selected {
+            border-color: var(--sage);
+            background: linear-gradient(135deg, #f8f5f2 0%, #fff 100%);
+            box-shadow: 0 15px 40px rgba(138, 154, 91, 0.2);
+        }
+        
+        .option-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .option-name {
+            color: var(--espresso);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .option-desc {
+            color: #5a4a42;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+        
+        .option-badge {
+            background: var(--gold);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .coffee-amount {
+            font-size: 1.1em;
+            color: var(--espresso);
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .cups-estimate {
+            color: var(--sage);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .summary-card {
+            background: linear-gradient(135deg, var(--sage) 0%, #9cb380 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 50px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .summary-card.visible {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .summary-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .summary-details {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .monthly-cost {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--gold);
+        }
+        
+        .selected-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--success);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            display: none;
+        }
+        
+        .option-card.selected .selected-indicator {
+            display: flex;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .nav-button {
+            background: var(--espresso);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button:hover {
+            background: #5D4037;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button.next {
+            background: var(--sage);
+        }
+        
+        .nav-button.next:hover {
+            background: #7a8a5c;
+        }
+
+        /* كيف يعمل النادي */
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+        
+        .step-card-work {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        /* التوصيات */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-right: 4px solid var(--gold);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #5a4a42;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--sage);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* الأسئلة الشائعة */
+        .faq-section {
+            margin: 60px 0;
+        }
+        
+        .faq-item {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .faq-question {
+            color: var(--espresso);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* عرض الترحيب */
+        .welcome-offer {
+            background: linear-gradient(135deg, var(--premium) 0%, #e6c875 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin: 50px 0;
+            text-align: center;
+        }
+        
+        .welcome-offer h2 {
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+        
+        .offer-highlight {
+            color: var(--espresso);
+            font-weight: bold;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .club-hero h1 {
+                font-size: 2.8em;
+            }
+            
+            .club-card {
+                padding: 30px 20px;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="club-hero">
+        <h1>☕ نادي القهوة الشهري</h1>
+        <p class="hero-subtitle">رحلة استكشاف شهرية لعالم القهوة المختصة... حيث تصبح كل فنجان قصة جديدة ترويها</p>
+        <a href="#subscription" class="cta-button">اكتشف العضوية</a>
+    </section>
+
+    <div class="club-container">
+        
+        <div class="club-card">
+            <h2>🎯 لماذا تنضم إلى نادي Kimya؟</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px;">لأننا نؤمن بأن عشاق القهوة الحقيقيين يستحقون أكثر من مجرد شراء عادي... يستحقون <span style="color: var(--gold); font-weight: bold;">تجربة استثنائية</span>.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🚚</span>
+                    <h3>توصيل منتظم</h3>
+                    <p>قهوة طازجة تصل إليك تلقائيًا حسب الجدول الذي تختاره</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎁</span>
+                    <h3>عروض حصرية</h3>
+                    <p>خصومات تصل إلى 25% على جميع المنتجات والإكسسوارات</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">📚</span>
+                    <h3>محتوى تعليمي</h3>
+                    <p>دروس حصرية، وصفات، ونصائح من خبراء القهوة</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">🌍</span>
+                    <h3>تنوع عالمي</h3>
+                    <p>استكشاف خلطات من أفضل مزارع العالم كل شهر</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- نظام الاشتراك الجديد -->
+        <div class="subscription-steps" id="subscription">
+            <div class="step-card" id="step1">
+                <div class="step-header">
+                    <h2 class="step-title">🗓️ اختر وتيرة الاستمتاع بقهوتك</h2>
+                    <p class="step-subtitle">كم مرة تحب توصلك القهوة الطازجة؟</p>
+                </div>
+                
+                <div class="options-grid">
+                    <div class="option-card" data-frequency="weekly" data-price="199">
+                        <div class="selected-indicator">✓</div>
+                        <span class="option-icon">⚡</span>
+                        <div class="option-name">أسبوعي</div>
+                        <div class="option-desc">مستوى كافيين ثابت طول الشهر</div>
+                        <div class="option-badge">٤ مرات في الشهر</div>
+                    </div>
+                    
+                    <div class="option-card" data-frequency="biweekly" data-price="299">
+                        <div class="selected-indicator">✓</div>
+                        <span class="option-icon">🔄</span>
+                        <div class="option-name">نصف شهري</div>
+                        <div class="option-desc">توازن بين الجدة والاستقرار</div>
+                        <div class="option-badge">مرتين في الشهر</div>
+                    </div>
+                    
+                    <div class="option-card" data-frequency="monthly" data-price="399">
+                        <div class="selected-indicator">✓</div>
+                        <span class="option-icon">🎁</span>
+                        <div class="option-name">شهري</div>
+                        <div class="option-desc">مفاجأة جديدة تنتظرك كل شهر</div>
+                        <div class="option-badge">مرة كل شهر</div>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="nav-button next" onclick="showStep(2)">التالي →</button>
+                </div>
+            </div>
+
+            <div class="step-card" id="step2" style="display: none;">
+                <div class="step-header">
+                    <h2 class="step-title">☕ اختر كمية القهوة في كل شحنة</h2>
+                    <p class="step-subtitle">كمية القهوة المناسبة لاستهلاكك</p>
+                </div>
+                
+                <div class="options-grid">
+                    <div class="option-card" data-amount="100" data-multiplier="1">
+                        <div class="selected-indicator">✓</div>
+                        <span class="option-icon">🌱</span>
+                        <div class="option-name">المستكشف</div>
+                        <div class="coffee-amount">100 جرام</div>
+                        <div class="cups-estimate">تكفي لـ 10-12 كوب</div>
+                        <div class="option-desc">مثالي للاستمتاع الفردي</div>
+                    </div>
+                    
+                    <div class="option-card" data-amount="250" data-multiplier="1.5">
+                        <div class="selected-indicator">✓</div>
+                        <span class="option-icon">⭐</span>
+                        <div class="option-name">المحب</div>
+                        <div class="coffee-amount">250 جرام</div>
+                        <div class="cups-estimate">تكفي لـ 25-30 كوب</div>
+                        <div class="option-desc">مثالي للعائلة والأصدقاء</div>
+                    </div>
+                    
+                    <div class="option-card" data-amount="450" data-multiplier="2">
+                        <div class="selected-indicator">✓</div>
+                        <span class="option-icon">👑</span>
+                        <div class="option-name">الخبير</div>
+                        <div class="coffee-amount">450 جرام</div>
+                        <div class="cups-estimate">تكفي لـ 45-50 كوب</div>
+                        <div class="option-desc">مثالي لمحبي القهوة بكثرة</div>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="nav-button" onclick="showStep(1)">← رجوع</button>
+                    <button class="nav-button next" onclick="calculateSubscription()">احسب اشتراكي</button>
+                </div>
+            </div>
+
+            <div class="summary-card" id="summary">
+                <h2 class="summary-title">🎉 اشتراكك جاهز!</h2>
+                <div class="summary-details" id="summaryDetails">
+                    <!-- سيتم ملء التفاصيل هنا بالجافاسكريبت -->
+                </div>
+                <div class="monthly-cost" id="monthlyCost">
+                    <!-- سيتم ملء التكلفة هنا -->
+                </div>
+                <a href="#" class="cta-button" id="finalCta" style="background: white; color: var(--sage); border-color: white;">ابدأ اشتراكك الآن</a>
+            </div>
+        </div>
+
+        <div class="club-card">
+            <h2>🔄 كيف يعمل النادي؟</h2>
+            <p style="text-align: center; margin-bottom: 40px;">عملية بسيطة تجعل تجربة القهوة المختصة جزءًا من روتينك الشهري</p>
+            
+            <div class="how-it-works">
+                <div class="step-card-work">
+                    <div class="step-number">١</div>
+                    <h3>اختر خطتك</h3>
+                    <p>اختر العضوية التي تناسب ذوقك واستهلاكك للقهوة</p>
+                </div>
+                
+                <div class="step-card-work">
+                    <div class="step-number">٢</div>
+                    <h3>personalize</h3>
+                    <p>أخبرنا عن تفضيلاتك (درجة التحميص، النكهات المفضلة)</p>
+                </div>
+                
+                <div class="step-card-work">
+                    <div class="step-number">٣</div>
+                    <h3>استلم شحنتك</h3>
+                    <p>نرسل لك قهوة طازجة محمصة حسب طلبك كل شهر</p>
+                </div>
+                
+                <div class="step-card-work">
+                    <div class="step-number">٤</div>
+                    <h3>استمتع واستكشف</h3>
+                    <p>اكتشف نكهات جديدة وتعلم مهارات متقدمة مع كل شحنة</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="club-card">
+            <h2>💬 ماذا يقول أعضاؤنا؟</h2>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "منذ انضممت لنادي Kimya، أصبحت علاقتي مع القهوة مختلفة تمامًا. كل شهر أتطلع لاكتشاف النكهة الجديدة والتعلم شيء جديد."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">م</div>
+                        <div>
+                            <strong>محمد</strong>
+                            <div>عضو منذ ٦ أشهر</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "المرونة في تغيير الخلطات وجودة القهوة المستمرة جعلتني مخلصًا للنادي. أفضل قرار اتخذته في رحلتي مع القهوة المختصة."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">س</div>
+                        <div>
+                            <strong>سارة</strong>
+                            <div>عضو منذ سنة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-offer">
+            <h2>🎁 انضم الآن واحصل على هدية ترحيب!</h2>
+            <p style="font-size: 1.2em; margin-bottom: 30px;">أول 50 مشترك جديد يحصلون على <span class="offer-highlight">مطحنة قهوة يدوية</span> مجانية مع العضوية السنوية</p>
+            <a href="#" class="cta-button" style="background: var(--espresso); color: white; border-color: var(--espresso);">احصل على هديتك الآن</a>
+        </div>
+
+        <div class="club-card">
+            <h2>❓ الأسئلة الشائعة</h2>
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">🔄 هل يمكنني تعديل أو إلغاء العضوية؟</div>
+                    <p><strong>نعم، يمكنك!</strong> لديك مرونة كاملة في تعديل خطتك أو إلغاء العضوية في أي وقت دون رسوم إضافية.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">📦 متى تصلني الشحنة الأولى؟</div>
+                    <p>تصل الشحنة الأولى خلال 3-5 أيام عمل من الاشتراك، ثم نرسل لك شهريًا حسب الجدول الذي تختاره.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">🎯 هل يمكنني اختيار نوع القهوة؟</div>
+                    <p><strong>بالتأكيد!</strong> يمكنك تخصيص تفضيلاتك، وإخبارنا بدرجة التحميص والنكهات المفضلة لك.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">💳 هل الاشتراك يتجدد تلقائيًا؟</div>
+                    <p>نعم، مع إشعار مسبق قبل 3 أيام من التجديد. يمكنك الإلغاء في أي وقت قبل التجديد.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let selectedFrequency = null;
+        let selectedAmount = null;
+        
+        // اختيار وتيرة التوصيل
+        document.querySelectorAll('[data-frequency]').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('[data-frequency]').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedFrequency = this.dataset.frequency;
+            });
+        });
+        
+        // اختيار كمية القهوة
+        document.querySelectorAll('[data-amount]').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('[data-amount]').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedAmount = this.dataset.amount;
+            });
+        });
+        
+        // التنقل بين الخطوات
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step-card').forEach(step => {
+                step.style.display = 'none';
+            });
+            document.getElementById('step' + stepNumber).style.display = 'block';
+        }
+        
+        // حساب الاشتراك
+        function calculateSubscription() {
+            if (!selectedFrequency || !selectedAmount) {
+                alert('يرجى اختيار جميع الخيارات');
+                return;
+            }
+            
+            const frequencyCard = document.querySelector('[data-frequency].selected');
+            const amountCard = document.querySelector('[data-amount].selected');
+            
+            const basePrice = parseInt(frequencyCard.dataset.price);
+            const multiplier = parseFloat(amountCard.dataset.multiplier);
+            const monthlyCost = basePrice * multiplier;
+            
+            // نصوص وتيرة التوصيل
+            const frequencyText = {
+                'weekly': 'أسبوعي',
+                'biweekly': 'نصف شهري', 
+                'monthly': 'شهري'
+            };
+            
+            // نصوص الكمية
+            const amountText = {
+                '100': 'المستكشف (100 جرام)',
+                '250': 'المحب (250 جرام)',
+                '450': 'الخبير (450 جرام)'
+            };
+            
+            // تحديث ملخص الاشتراك
+            document.getElementById('summaryDetails').innerHTML = `
+                <strong>وتيرة التوصيل:</strong> ${frequencyText[selectedFrequency]}<br>
+                <strong>كمية القهوة:</strong> ${amountText[selectedAmount]}<br>
+                <strong>في كل شحنة:</strong> ${selectedAmount} جرام من القهوة المختصة
+            `;
+            
+            document.getElementById('monthlyCost').textContent = `${monthlyCost} جنيه شهرياً`;
+            
+            // تحديث رابط الاشتراك النهائي
+            document.getElementById('finalCta').href = `/subscribe?frequency=${selectedFrequency}&amount=${selectedAmount}`;
+            
+            // إظهار الملخص
+            document.getElementById('summary').classList.add('visible');
+            
+            // التمرير للقسم
+            document.getElementById('summary').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // اختيار افتراضي
+        document.querySelector('[data-frequency="monthly"]').click();
+        document.querySelector('[data-amount="250"]').click();
+    </script>
+
+</body>
+</html>
